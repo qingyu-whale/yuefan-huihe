@@ -120,7 +120,13 @@ footer{display:flex;gap:26px;margin-top:20px}footer button{min-height:44px;min-w
 
 
 dialog{border:0;color:inherit;background:var(--snow);margin:auto;padding:16px 22px 24px;width:min(560px,calc(100vw - 24px));max-height:min(860px,calc(100dvh - 24px));overflow-y:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgba(21,25,28,.34)}
+dialog::backdrop{background:rgba(21,25,28,.34);opacity:1}
+
+dialog,dialog::backdrop{transition:translate .28s cubic-bezier(.2,.8,.2,1),opacity .18s,display .28s allow-discrete,overlay .28s allow-discrete}
+dialog:not([open]){--gone:0 14px;translate:var(--gone);opacity:0;pointer-events:none}dialog:not([open])::backdrop{opacity:0}
+@starting-style{dialog[open]{translate:0 14px;opacity:0}dialog[open]::backdrop{opacity:0}}
+
+button{transition:scale .12s}button:active:not(:disabled){scale:.97}.x:active:not(:disabled){scale:.85}
 #pop{width:460px;box-shadow:0 0 0 2px var(--ink)}#pop::backdrop,#mine::backdrop{background:transparent}
 #mine{width:460px;max-height:calc(100dvh - 24px);box-shadow:0 0 0 2px var(--ink)}#card{width:520px}#mine>header{position:sticky;top:-16px;z-index:2;margin:-16px -22px 0;padding:12px 22px;background:var(--snow)}
 dialog header,#fullh{justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}dialog header{display:flex}
@@ -186,6 +192,7 @@ dialog>.solid{width:100%;margin-top:18px}
   #go:not(:empty){margin:0;padding:7px 16px calc(7px + env(safe-area-inset-bottom));display:flex;gap:8px}#go button{flex:1;min-width:0;min-height:50px;padding:0 10px}#go .add{flex:none;width:auto;border:0;padding:0 13px;background:none!important;color:inherit;font-size:16px;box-shadow:inset 0 0 0 1.5px var(--ink)}
   #toast{height:44px;padding:0 4px 0 16px;background:#fff;border-bottom:1px solid var(--rule);font-size:15px}#toast:has(+#go:empty){height:auto;padding-bottom:env(safe-area-inset-bottom);border:0}
   dialog,#pop,#mine,#card{width:100%;max-width:none;margin:auto 0 0;max-height:92%;padding:10px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:none}:is(#pop,#mine)::backdrop{background:rgba(21,25,28,.34)}#mine>header{top:-10px;margin:-10px -16px 0;padding:8px 16px}
+  dialog:not([open]){--gone:0 100%;opacity:1}@starting-style{dialog[open]{translate:0 100%;opacity:1}}
   dialog header{margin-bottom:8px}#who{width:100%;height:100%;inset:0;max-height:none;padding:8px 16px 16px}#who h2{font-size:22px}#nm{max-width:7em;min-height:44px}#q{font-size:16px;height:50px}
   .lines{grid-template-columns:repeat(3,minmax(0,1fr))}.late2{gap:10px}.how{flex-wrap:nowrap;gap:4px}.how button{padding:0 8px;font-size:15px}
   
@@ -194,7 +201,7 @@ dialog>.solid{width:100%;margin-top:18px}
 
 .s1 button{padding:0 6px!important;font-size:14px!important;gap:3px!important}.s1 .ch{width:9px}.s2 .ch{display:none}.s2 button{justify-content:center!important;font-size:13px!important}.nar .ps li{grid-template-columns:102px minmax(0,1fr) 32px;gap:0 8px}
 .tiny .ps li{grid-template-columns:84px minmax(0,1fr) 30px;gap:0 6px}.tiny .ps .go .n{font-size:19px}.tiny .cell p{gap:0 6px}.tiny .more button{gap:0 8px}.tiny .egs button{font-size:14px}.tiny .egs button::before,.tiny .egs button::after{content:none}.tiny .hd{display:grid;grid-template-columns:1fr auto;gap:0 8px}.tiny .hd>div{display:contents}.tiny .hd h2{min-width:0}.tiny .hd .line{grid-area:2/1/3/3}.tiny .hd .full{grid-area:1/2}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,::backdrop{transition:none!important}button:active{scale:1!important}}
 
 
 @font-face{font-family:clm-num;src:local("DINAlternate-Bold"),local("DIN Alternate Bold"),local("Bahnschrift"),local("RobotoCondensed-Bold");unicode-range:U+30-3A;size-adjust:112%}
